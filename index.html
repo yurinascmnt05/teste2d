@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Lanches | Dê o Play no Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="A 2D Lanches está chegando! Hambúrgueres e lanches com aquela pegada 2D que você nunca viu em Santa Bárbara d'Oeste.">
+</head>
+<body>
+    <div id="scanline"></div>
+    
+    <nav class="navbar">
+        <div class="nav-logo"><span class="highlight-yellow">2D</span><span class="highlight-white">LANCHES</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">SOBRE</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#contact">CONTATO</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="logo-container">
+            <h1 class="logo-text"><span class="highlight-yellow">2D</span><span class="highlight-white">LANCHES</span></h1>
+            <p class="subtitle">ESTAMOS CHEGANDO</p>
+        </div>
+        <div class="hero-content">
+            <p class="blinking-text">INSERT COIN TO START</p>
+            <a href="#menu" class="btn btn-start">PRESS START</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="level-section">
+            <h2 class="section-title">LEVEL 1: SOBRE A FASE</h2>
+            <div class="dialog-box">
+                <p>ALÔ, SBO E REGIÃO!</p>
+                <p>A fase de espera está acabando... A 2D Lanches está chegando!</p>
+                <p>Preparem o controle, porque vem aí uma nova fase de sabor.</p>
+                <p>Hambúrgueres, lanches e aquela pegada 2D que vocês nunca viram por aqui.</p>
+                <p>E aí, preparados para dar PLAY?</p>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section id="menu" class="level-section">
+            <h2 class="section-title">LEVEL 2: MENU DESBLOQUEADO</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn left-btn" id="prev-btn">&lt;</button>
+                <div class="carousel-track" id="menu-track">
+                    <!-- Gerado via JavaScript -->
+                </div>
+                <button class="carousel-btn right-btn" id="next-btn">&gt;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="footer">
+        <h2 class="section-title">GAME OVER? NÃO, CONTINUE!</h2>
+        <div class="contact-links">
+            <a href="#" class="btn btn-secondary">iFood</a>
+            <a href="https://www.instagram.com/lanches2d" class="btn btn-secondary" target="_blank">Instagram</a>
+            <a href="#" class="btn btn-secondary">WhatsApp</a>
+        </div>
+        <p class="address">Base de Operações: Santa Bárbara d'Oeste (SBO)</p>
+        <p class="copyright">© 2026 2D Lanches. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Cart Floating Button -->
+    <button id="cart-btn" class="floating-cart">
+        🛒 <span id="cart-count">0</span>
+    </button>
+
+    <!-- Product Modal / Customization -->
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <div id="modal-image" class="item-sprite" style="font-size: 5rem; margin-bottom: 0;">🍔</div>
+                <h3 id="modal-title" style="color:var(--secondary-color); margin-top:1rem;">Burger</h3>
+                <p id="modal-desc" style="font-size: 0.8rem; margin-top:0.5rem; color:#aaa;">Descrição</p>
+                <p class="modal-price">R$ <span id="modal-base-price">0.00</span></p>
+            </div>
+            
+            <div class="modal-options">
+                <h4>ADICIONAIS (+R$)</h4>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Bacon" data-price="4.00"> Bacon (R$ 4,00)</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Calabresa" data-price="4.00"> Calabresa (R$ 4,00)</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Ovo" data-price="3.00"> Ovo (R$ 3,00)</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Hambúrguer Extra" data-price="4.00"> Hambúrguer Extra (R$ 4,00)</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Queijo (2 Fatias)" data-price="4.00"> Queijo (2 Fatias) (R$ 4,00)</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="Catupiry" data-price="4.00"> Catupiry (R$ 4,00)</label>
+                
+                <h4>OPCIONAIS</h4>
+                <label class="custom-checkbox"><input type="checkbox" data-name="C/ Batata-Palha" data-price="0.00"> Batata-Palha</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="C/ Cebola" data-price="0.00"> Cebola</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="C/ Catupiry" data-price="0.00"> Catupiry</label>
+                <label class="custom-checkbox"><input type="checkbox" data-name="C/ Orégano" data-price="0.00"> Orégano</label>
+
+                <h4>OBSERVAÇÕES</h4>
+                <textarea id="modal-obs" placeholder="Ex: Ponto da carne, remover algo..."></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <p>TOTAL: R$ <span id="modal-total">0.00</span></p>
+                <button id="add-to-cart-btn" class="btn btn-start">ADICIONAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>INVENTÁRIO</h2>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <div id="cart-items" class="cart-items">
+                <!-- Itens do carrinho gerados aqui via JS -->
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-form" id="checkout-form">
+                <h4>DADOS DA MISSÃO</h4>
+                
+                <label>Modo de Jogo:</label>
+                <select id="order-type">
+                    <option value="delivery">Entrega (Delivery)</option>
+                    <option value="pickup">Retirar no Local</option>
+                </select>
+                
+                <div id="address-container">
+                    <label>Endereço de Entrega:</label>
+                    <input type="text" id="order-address" placeholder="Rua, Número, Bairro, Ref.">
+                </div>
+                
+                <label>Forma de Pagamento:</label>
+                <select id="payment-method">
+                    <option value="pix">PIX</option>
+                    <option value="cartao">Cartão (Crédito/Débito)</option>
+                    <option value="dinheiro">Dinheiro</option>
+                </select>
+                
+                <div id="change-container" style="display: none;">
+                    <label>Troco para quanto?</label>
+                    <input type="text" id="order-change" placeholder="Ex: 50, ou deixe em branco">
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>TOTAL: R$ <span id="cart-total-price">0.00</span></p>
+            <button id="checkout-btn" class="btn btn-start" style="width:100%; font-size: 0.8rem;">DAR PLAY (WHATSAPP)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
